@@ -4,22 +4,17 @@ using namespace std;
 using ll = long long;
 constexpr ll INF = 1e18;
 
-struct Edge {
-    int u, v;
-    ll w;
-};
-
-
 // Time:  O(n * m)
 // Space: O(n + m)
-bool bellman_ford(int n, int start, const vector<Edge>& edges, vector<ll>& dist) {
+bool bellman_ford(int n, int start, const vector<array<int, 3>>& edges, vector<ll>& dist) {
     dist.assign(n + 1, INF);
     dist[start] = 0;
 
     for (int i = 0; i < n - 1; i++) {
         bool updated = false;
-        for (const auto& [u, v, w] : edges) {
-            if (dist[u] < INF && dist[u] + w < dist[v]) {
+        for (auto [u, v, w] : edges) {
+            if (dist[u] == INF) continue;
+            if (dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
                 updated = true;
             }
@@ -28,7 +23,7 @@ bool bellman_ford(int n, int start, const vector<Edge>& edges, vector<ll>& dist)
     }
 
     // rilevazione ciclo negativo
-    for (const auto& [u, v, w] : edges) {
+    for (auto [u, v, w] : edges) {
         if (dist[u] < INF && dist[u] + w < dist[v]) {
             return false;
         }
